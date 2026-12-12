@@ -14,7 +14,8 @@ set $term foot
 # set $term kitty
 set $browser flatpak run app.zen_browser.zen
 set $pass-mng flatpak run com.bitwarden.desktop
-set $screenbg /usr/share/backgrounds/images/sway.png
+# set $screenbg /usr/share/backgrounds/images/sway.png
+set $screenbg ~/Pictures/backgrounds/cat-in-cup.jpg
 set $lockscreenbg /usr/share/backgrounds/images/sway.png
 
 # Your preferred application launcher
@@ -61,11 +62,19 @@ bindsym $mod+Ctrl+l exec "swaylock -f"
 # bindswitch lid:on output eDP-1 disable
 # bindswitch lid:off output eDP-1 enable
 
+# Brightness controls.
+# bindsym XF86MonBrightnessUp exec brightnessctl s +5%
+# bindsym XF86MonBrightnessDown exec brightnessctl s 5%-
+
 input "2:14:SynPS/2_Synaptics_TouchPad" {
    dwt enabled
    tap enabled
    natural_scroll disabled
    middle_emulation enabled
+}
+
+input "*" {
+    accel_profile "flat"
 }
 
 input type:keyboard {
@@ -119,6 +128,7 @@ gaps inner 8
     bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 
     bindsym $mod+Shift+n exec chromium-browser --enable-features=UseOzonePlatform --ozone-platform=wayland --app=https://app.notion.com/
+    bindsym $mod+Shift+w exec chromium-browser --enable-features=UseOzonePlatform --ozone-platform=wayland --app=http://127.0.0.1:8006
 
 #
 # Moving around:
@@ -263,13 +273,14 @@ corner_radius 8
 # default_border none
 
 # Removes title bars and sets a 2-pixel border for tiled windows
-default_border pixel 2
+default_border pixel 6
 
 # Removes title bars and sets a 2-pixel border for floating windows
-default_floating_border pixel 2
+default_floating_border pixel 6
 
+# old border color: #dcd7ba
 # class                 border  bground text    indicator child_border
-client.focused          #dcd7ba #dcd7ba #ffffff #dcd7ba   #dcd7ba
+# client.focused          #51a37a #dcd7ba #000000 #dcd7ba   #51a37a
 
 # set dark theme as preferable
 exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'

@@ -15,8 +15,8 @@ set $term foot
 set $browser flatpak run app.zen_browser.zen
 set $pass-mng flatpak run com.bitwarden.desktop
 # set $screenbg /usr/share/backgrounds/images/sway.png
-set $screenbg ~/Pictures/backgrounds/cat-in-cup.jpg
-set $lockscreenbg /usr/share/backgrounds/images/sway.png
+set $screenbg ~/Pictures/backgrounds/ural-mountains.jpg
+set $lockscreenbg ~/Pictures/backgrounds/ural-mountains.jpg
 
 # Your preferred application launcher
 # Note: pass the final command to swaymsg so that the resulting window can be opened
@@ -286,6 +286,11 @@ default_floating_border pixel 6
 exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 exec_always gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
 
+bar {
+  position bottom
+  swaybar_command waybar
+}
+
 # Include configs from 3 locations:
 #  - /usr/share/sway/config.d
 #  - /etc/sway/config.d
@@ -307,4 +312,4 @@ exec_always gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
 # important to make the magic work. And if you want to learn the secret behind
 # the trick, it's all in the `wordexp(3)`.
 #
-include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "/etc/sway/config.d/*.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config.d/*.conf")'
+include @sysconfdir@/sway/config.d/*

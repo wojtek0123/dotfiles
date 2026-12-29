@@ -20,6 +20,7 @@ require("conform").setup({
     astro = { "prettier", "prettierd" },
     svg = { "prettier", "prettierd" },
     json = { "prettier", "prettierd" },
+    jsonc = { "prettier", "prettierd" },
     markdown = { "prettier" },
   },
   notify_on_error = false,

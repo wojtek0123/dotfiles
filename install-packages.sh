@@ -37,3 +37,5 @@ sudo postgresql-setup --initdb --unit postgresql
 sudo systemctl enable --now postgresql
 
 sudo dnf install calc -y
+
+sudo dnf install waybar foot btop blueman pavucontrol pamixer NetworkManager-tui -y

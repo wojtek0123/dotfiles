@@ -35,6 +35,8 @@
 
 #cpu,
 #memory,
+#temperature,
+#power-profiles-daemon,
 #battery,
 #pulseaudio,
 #custom-menu {
@@ -73,4 +75,8 @@ tooltip {
 
 #mode {
   margin-left: 7.5px;
+}
+
+#temperature.critical {
+  color: #c34043;
 }

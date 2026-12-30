@@ -1,26 +1,23 @@
+exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+exec_always gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
 # Default config for sway
 #
 # Copy this to ~/.config/sway/config and edit it to your liking.
 #
 # Read `man 5 sway` for a complete reference.
 
-exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
-exec dunst
-
 ### Variables
+#
+# Logo key. Use Mod1 for Alt.
 set $mod Mod4
+# Home row direction keys, like vim
 set $left h
 set $down j
 set $up k
 set $right l
+# Your preferred terminal emulator
+# Recommends: foot
 set $term foot
-# set $term kitty
-set $browser flatpak run app.zen_browser.zen
-set $pass-mng flatpak run com.bitwarden.desktop
-# set $screenbg /usr/share/backgrounds/images/sway.png
-set $screenbg ~/Pictures/backgrounds/snowman.jpg
-set $lockscreenbg ~/Pictures/backgrounds/snowman.jpg
-
 # Your preferred application launcher
 # Note: pass the final command to swaymsg so that the resulting window can be opened
 # on the original workspace that the command was run on.
@@ -32,25 +29,21 @@ set $rofi_cmd rofi \
 # TODO: add window with the next release of rofi-wayland
 set $menu $rofi_cmd -show combi -combi-modes drun#run -modes combi
 
+set $browser flatpak run app.zen_browser.zen
+set $pass-mng flatpak run com.bitwarden.desktop
 
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 # Requires: desktop-backgrounds-compat, swaybg, jxl-pixbuf-loader
 # output * bg /usr/share/backgrounds/default.jxl fill
-
-
-
-output * bg $screenbg fill
-
+output * bg ~/Pictures/backgrounds/winter-forest.jpg fill
+#
 # Example configuration:
 #
 #   output HDMI-A-1 resolution 1920x1080 position 1920,0
 #
 # You can get the names of your outputs by running: swaymsg -t get_outputs
-
-output eDP-1 resolution 1920x1080 position 3840,0 disable
-output DP-1 resolution 3840x2160 position 0,0
 
 exec swayidle -w \
     timeout 600 'swaylock -f' \
@@ -58,43 +51,52 @@ exec swayidle -w \
     resume 'swaymsg "output * power on"' \
     before-sleep 'swaylock -f'
 
-# Lock the screen
-bindsym $mod+Ctrl+l exec "swaylock -f"
+### Idle configuration
+#
+# Example configuration:
+#
+# exec swayidle -w \
+#          timeout 300 'swaylock -f -c 000000' \
+#          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+#          before-sleep 'swaylock -f -c 000000'
+#
+# This will lock your screen after 300 seconds of inactivity, then turn off
+# your displays after another 300 seconds, and turn your screens back on when
+# resumed. It will also lock your screen before your computer goes to sleep.
+
+### Input configuration
+#
+# Example configuration:
+#
+#   input "2:14:SynPS/2_Synaptics_TouchPad" {
+#       dwt enabled
+#       tap enabled
+#       natural_scroll enabled
+#       middle_emulation enabled
+#   }
+#
+# You can get the names of your inputs by running: swaymsg -t get_inputs
+# Read `man 5 sway-input` for more information about this section.
+
+corner_radius 8
+gaps inner 8
+default_border pixel 6
+default_floating_border pixel 6
 
 input "*" {
     accel_profile "flat"
 }
 
-input type:keyboard {
-    xkb_layout pl
-    xkb_options ctrl:nocaps
-}
-
-# hide window title
-# default_border none
-# default_floating_border none
-
-
-# Screenshots
-# Full screen
-bindsym $mod+p exec grimshot --notify save screen
-# Active window
-bindsym $mod+Ctrl+p exec grimshot --notify save active
-# Select area
-bindsym $mod+alt+Ctrl+p exec grimshot --notify save area
-# Copy area to clipboard
-bindsym $mod+alt+Shift+c exec grimshot copy area
-
-bindsym $mod+Shift+w exec ~/.local/bin/windows-vm
-
-gaps inner 8
-# gaps outer 8
-# smart_gaps off
 
 ### Key bindings
 #
 # Basics:
 #
+    
+    # Launch programs
+    bindsym $mod+Shift+b exec $browser
+    bindsym $mod+Shift+p exec $pass-mng
+
     # Start a terminal
     bindsym $mod+Return exec $term
 
@@ -116,15 +118,6 @@ gaps inner 8
 
     # Exit sway (logs you out of your Wayland session)
     bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
-
-    bindsym $mod+Shift+n exec chromium-browser --enable-features=UseOzonePlatform --ozone-platform=wayland --app=https://app.notion.com/
-    # bindsym $mod+Shift+w exec chromium-browser --enable-features=UseOzonePlatform --ozone-platform=wayland --app=http://127.0.0.1:8006
-
-    bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
-    bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
-    bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-    bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
-
 #
 # Moving around:
 #
@@ -149,14 +142,6 @@ gaps inner 8
     bindsym $mod+Shift+Down move down
     bindsym $mod+Shift+Up move up
     bindsym $mod+Shift+Right move right
-
-    # Move between monitors
-    # bindsym $mod+o move workspace to output right
-
-    # Focus monitors
-    # bindsym $mod+Shift+j focus output left
-    # bindsym $mod+Shift+k focus output right
-
 #
 # Workspaces:
 #
@@ -209,17 +194,7 @@ gaps inner 8
 
     # Move focus to the parent container
     bindsym $mod+a focus parent
-
-
-bindsym $mod+Shift+b exec $browser
-bindsym $mod+Shift+p exec $pass-mng
-
-font pango:"JetBrainsMono Nerd Font" Regular 20
-
-bindsym $mod+n exec dunstctl close
-bindsym $mod+Ctrl+n exec dunstctl close-all
-bindsym $mod+grave exec dunstctl history-pop
-
+#
 # Scratchpad:
 #
     # Sway has a "scratchpad", which is a bag of holding for windows.
@@ -256,36 +231,6 @@ mode "resize" {
 }
 bindsym $mod+r mode "resize"
 
-# swayfx
-corner_radius 8
-
-# Display only the app_id for native Wayland applications
-# for_window [app_id=".*"] title_format "%app_id"
-
-# Display only the class name for XWayland applications
-# for_window [class=".*"] title_format "%class"
-
-# default_border none
-
-# Removes title bars and sets a 2-pixel border for tiled windows
-default_border pixel 6
-
-# Removes title bars and sets a 2-pixel border for floating windows
-default_floating_border pixel 6
-
-# old border color: #dcd7ba
-# class                 border  bground text    indicator child_border
-# client.focused          #51a37a #dcd7ba #000000 #dcd7ba   #51a37a
-
-# set dark theme as preferable
-exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
-exec_always gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
-
-bar {
-  position bottom
-  swaybar_command waybar
-}
-
 # Include configs from 3 locations:
 #  - /usr/share/sway/config.d
 #  - /etc/sway/config.d
@@ -307,4 +252,4 @@ bar {
 # important to make the magic work. And if you want to learn the secret behind
 # the trick, it's all in the `wordexp(3)`.
 #
-include @sysconfdir@/sway/config.d/*
+include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "/etc/sway/config.d/*.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config.d/*.conf")'

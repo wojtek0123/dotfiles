@@ -12,11 +12,12 @@
     "network",
     "pulseaudio",
     "cpu",
+    "memory",
     "battery",
   ],
   "cpu": {
     "interval": 5,
-    "format": "󰍛",
+    "format": "󰍛 {usage}%",
     "on-click": "foot -e btop",
     "on-click-right": "foot",
   },
@@ -125,8 +126,14 @@
   },
   "custom/menu": {
     "format": "",
-    "on-click": "rofi -show drun",
+    "on-click": "fuzzel",
     "on-click-right": "foot",
     "tooltip-format": "Menu",
+  },
+  "memory": {
+    "interval": 5,
+    "format": " {percentage}%",
+    "tooltip-format": "{used:0.1f} GiB of {total:0.1f} GiB used",
+    "on-click": "foot -e btop",
   },
 }

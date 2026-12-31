@@ -96,6 +96,8 @@ input "*" {
     # Launch programs
     bindsym $mod+Shift+b exec $browser
     bindsym $mod+Shift+p exec $pass-mng
+    bindsym $mod+Shift+w exec ~/.local/bin/windows-vm
+    bindsym $mod+Ctrl+l exec "swaylock -f"
 
     # Start a terminal
     bindsym $mod+Return exec $term

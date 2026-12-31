@@ -4,7 +4,7 @@
   "position": "top",
   "spacing": 0,
   "height": 26,
-  "modules-left": ["sway/workspaces", "sway/mode", "sway/window"],
+  "modules-left": ["sway/workspaces", "sway/mode"],
   "modules-center": ["clock"],
   "modules-right": [
     "group/tray-expander",
@@ -157,6 +157,8 @@
     "interval": 5,
     "thermal-zone": 0,
     "critical-threshold": 85,
+    "hwmon-by-name": "k10temp",
+    "input-filename": "temp1_input",
     "format": " {temperatureC}°C",
     "on-click": "foot -e btop",
   },

@@ -1,0 +1,8 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    display-drun: " ";
+    drun-display-format: "{name}";
+}
+
+@theme "~/.config/rofi/kanagawa.rasi"

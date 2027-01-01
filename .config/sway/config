@@ -87,6 +87,11 @@ input "*" {
     accel_profile "flat"
 }
 
+input type:keyboard {
+    xkb_layout pl
+    xkb_options ctrl:nocaps
+}
+
 
 ### Key bindings
 #
